@@ -10,9 +10,7 @@ TAG := $(shell echo $(TAG))
 VERSION := $(shell ./cli.sh app 'echo explode(" ",ENGINE)[1]')
 
 # app checks
-has_chrome := $(shell command -v google-chrome 2>/dev/null)
 has_phpstan := $(shell command -v vendor/bin/phpstan 2>/dev/null)
-has_rename := $(shell command -v rename 2>/dev/null)
 has_wget := $(shell command -v wget 2>/dev/null)
 
 BASE := app/base.csv

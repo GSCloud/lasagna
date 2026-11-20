@@ -187,7 +187,7 @@ if (!LOCALHOST && in_array($country, $blocked)) {
 }
 
 // + MODEL
-define('ENGINE', 'Tesseract v2.5.2');
+define('ENGINE', 'Tesseract v2.5.3');
 $data['ENGINE'] = ENGINE;
 
 /**
@@ -667,35 +667,32 @@ if ($router[$view]['country'] ?? false) {
     }
 }
 
-// CONTENT SECURITY POLICIES
+// CONTENT SECURITY POLICY
 $csp = null;
 $data['csp_nonce'] = '';
-switch ($presenter[$view]['template']) { // TBD ?
-default:
-    if (CSP && file_exists(CSP) && is_readable(CSP)) {
-        try {
-            $csp = Neon::decode(@file_get_contents(CSP) ?: '');
-        }
-        catch (\Throwable $e) {
-            $csp = null;
-            error_log("Error parsing NE-ON file: " . $e->getMessage());
-        }
-        if (is_array($csp)) {
-            // NONCE
-            $csp_nonce = $data['csp_nonce'] = md5(random_bytes(8));
-            header(
-                str_replace(
-                    'nonce-random',
-                    'nonce-' . $csp_nonce,
-                    implode(' ', (array) $csp['csp'])
-                )
-            );
-            // PERMISSIONS
-            if (isset($data['csp_permissions']) && is_string($data['csp_permissions'])) { // phpcs:ignore
-                header($data['csp_permissions']);
-            } else {
-                header('Permissions-Policy: camera=(), microphone=(), geolocation=(), midi=(), usb=(), serial=(), hid=(), gamepad=(), payment=(), publickey-credentials-get=(), clipboard-write=(), display-capture=()'); // phpcs:ignore
-            }
+if (CSP && file_exists(CSP) && is_readable(CSP)) {
+    try {
+        $csp = Neon::decode(@file_get_contents(CSP) ?: '');
+    }
+    catch (\Throwable $e) {
+        $csp = null;
+        error_log("Error parsing NE-ON file: " . $e->getMessage());
+    }
+    if (is_array($csp)) {
+        // NONCE
+        $csp_nonce = $data['csp_nonce'] = md5(random_bytes(8));
+        header(
+            str_replace(
+                'nonce-random',
+                'nonce-' . $csp_nonce,
+                implode(' ', (array) $csp['csp'])
+            )
+        );
+        // PERMISSIONS
+        if (isset($data['csp_permissions']) && is_string($data['csp_permissions'])) { // phpcs:ignore
+            header($data['csp_permissions']);
+        } else {
+            header('Permissions-Policy: camera=(), microphone=(), geolocation=(), midi=(), usb=(), serial=(), hid=(), gamepad=(), payment=(), publickey-credentials-get=(), clipboard-write=(), display-capture=()'); // phpcs:ignore
         }
     }
 }
