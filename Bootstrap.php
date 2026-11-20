@@ -293,7 +293,7 @@ if (DEBUG === true) {
     Debugger::$showBar = (bool) ($cfg['DEBUG_SHOW_BAR'] ?? true);
     Debugger::$showLocation = (bool) ($cfg['DEBUG_SHOW_LOCATION'] ?? false);
     Debugger::$strictMode = (bool) ($cfg['DEBUG_STRICT_MODE'] ?? true);
-    Debugger::$keysToHide = (array) ($cfg['DEBUG_KEYS_TO_HIDE'] ?? ['apikey', 'goauth_secret']); // phpcs:ignore
+    Debugger::$keysToHide = ['apikey', 'goauth_secret'];
 
     // debug cookie name: tracy-debug
     if ($cfg['DEBUG_COOKIE'] ?? null) {

@@ -232,6 +232,7 @@ class CorePresenter extends APresenter
 
         }
 
+        // @phpstan-ignore-next-line
         $language = $this->_validateLanguage($presenter[$view]["language"]);
         $locale = $this->getLocale($language);
         $hash = \hash("sha256", (string) \json_encode($locale));

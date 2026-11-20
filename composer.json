@@ -24,8 +24,7 @@
         "psr/simple-cache": "^3",
         "symfony/lock": "^7",
         "symfony/polyfill-mbstring": "^1",
-        "tracy/tracy": "^2",
-        "tuupola/base58": "^2"
+        "tracy/tracy": "^2"
     },
     "autoload": {
         "psr-4": {
