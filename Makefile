@@ -11,7 +11,6 @@ VERSION := $(shell ./cli.sh app 'echo explode(" ",ENGINE)[1]')
 
 # app checks
 has_chrome := $(shell command -v google-chrome 2>/dev/null)
-has_docker := $(shell command -v docker 2>/dev/null)
 has_phpstan := $(shell command -v vendor/bin/phpstan 2>/dev/null)
 has_rename := $(shell command -v rename 2>/dev/null)
 has_wget := $(shell command -v wget 2>/dev/null)
@@ -22,13 +21,6 @@ ADMIN_FILE := $(shell mktemp)
 DEFAULT_FILE := $(shell mktemp)
 ADMIN_URL := 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRDwThuqEPGHzRWCJNs3KRy1OO8gh_t0qMRH2e5N2Ok_dSf29tqxnAImE4pnc8B4qE_2ZJKgHIiyIIk/pub?output=csv'
 DEFAULT_URL := 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRrx4arHlU3KLpy3Vlw_sX9iEZz2t_gZz5SV4NFa8ufcFqbVo1Cxgsp4J81-Z02cPNPJ9Jc7b_Qy_ay/pub?output=csv'
-
-status := $(shell docker inspect --format '{{.State.Running}}' ${NAME} 2>/dev/null)
-ifeq ($(status),true)
-	dot := 🟢
-else
-	dot := 🔴
-endif
 
 # color definitions
 ifeq ($(NO_COLOR),1)
@@ -73,17 +65,6 @@ endif
 	@echo "${B}stan${R}\t PHPStan tests"
 	@echo "${B}test${R}\t LOCAL integration tests"
 	@echo "${B}prod${R}\t PRODUCTION integration tests"
-	@echo ""
-	@echo "${L}🐳 DOCKER${R}"
-	@echo "${B}build${R}\t build image"
-	@echo "${B}push${R}\t push image to the Docker Hub"
-	@echo "${B}exec${R}\t run a Bash terminal inside the container"
-	@echo "${B}start${R}\t start container"
-	@echo "${B}run${R}\t start container in the Chrome browser"
-	@echo "${B}stop${R}\t stop container"
-	@echo "${B}kill${R}\t kill container"
-	@echo "${B}remove${R}\t remove container (forced)"
-	@echo "${B}log${R}\t show container logs"
 
 base:
 ifneq ($(strip $(has_wget)),)
@@ -156,90 +137,5 @@ ifneq ($(strip $(PHPSTAN_EXTRA)),)
 	@./phpstan_extra.sh
 endif
 
-build:
-ifneq ($(TAG),)
-	@echo "Building image for version: ${YELLOW}${VERSION}${R}"
-	@docker build --pull -t $(TAG):latest .
-ifneq ($(VERSION),)
-	@docker build --pull -t $(TAG):$(VERSION) .
-endif
-else
-	@echo "❌ missing TAG definition"
-endif
-
-push:
-	@echo Version: $(VERSION)
-ifneq ($(TAG),)
-	@docker push $(TAG):latest
-ifneq ($(VERSION),)
-	@docker push $(TAG):$(VERSION)
-endif
-else
-	@echo "❌ missing TAG definition"
-endif
-
-start:
-ifneq ($(origin TAG), undefined)
-	@echo "🚀 Starting container ${YELLOW}$(NAME)${R} on port ${B}$(PORT)${R}..."
-	@docker run -d --rm \
-		--name $(NAME) \
-		-p $(PORT):80 \
-		-v $(CURDIR)/app/config_private.neon:/var/www/app/config_private.neon \
-		$(TAG)
-	@echo "\nℹ️  Container is up at http://localhost:$(PORT)";
-else
-	@echo "❌ missing TAG definition"
-endif
-
-run:
-ifneq ($(origin TAG), undefined)
-	@echo "🚀 Starting container ${YELLOW}$(NAME)${R} on port ${B}$(PORT)${R}..."
-	@docker run -d --rm \
-		--name $(NAME) \
-		-p $(PORT):80 \
-		-v $(CURDIR)/app/config_private.neon:/var/www/app/config_private.neon \
-		$(TAG)
-	@if command -v google-chrome >/dev/null 2>&1; then \
-		echo "🌐 Opening Chrome at http://localhost:$(PORT)"; \
-		google-chrome http://localhost:$(PORT) >/dev/null 2>&1 & \
-	else \
-		echo "ℹ️  Container is up at http://localhost:$(PORT) (Chrome not found)"; \
-	fi
-else
-	@echo "❌ missing TAG definition"
-endif
-
-stop:
-ifeq ($(status),true)
-	@-docker stop $(NAME)
-else
-	@echo "❌ container is not running"
-endif
-
-remove:
-ifeq ($(status),true)
-	@docker rm $(NAME) --force
-else
-	@echo "❌ container is not running"
-endif
-
-kill:
-ifeq ($(status),true)
-	@-docker kill $(NAME)
-else
-	@echo "❌ container is not running"
-endif
-
-exec:
-	@docker exec -it $(NAME) /bin/bash
-
-log:
-ifeq ($(status),true)
-	@docker logs $(NAME)
-else
-	@echo "❌ container is not running"
-endif
-
 # macros
 everything: clear update stan local sync prod
-reimage: stop clear update test build run exec

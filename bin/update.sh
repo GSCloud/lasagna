@@ -15,6 +15,9 @@ fail() {
   exit 1
 }
 
+# remove everything Docker based
+rm -rf ./docker .dockerignore
+
 VERSION=$(git rev-parse HEAD)
 echo $VERSION > VERSION
 
