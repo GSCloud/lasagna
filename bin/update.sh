@@ -28,7 +28,7 @@ touch logs/.gitkeep temp/.gitkeep
 
 command -v composer >/dev/null 2>&1 || fail "PHP composer is not installed!"
 
-composer update --no-plugins --no-scripts || exit 2
+COMPOSER_DISCARD_CHANGES=1 composer update --no-plugins --no-scripts || exit 2
 composer dump-autoload --optimize || exit 2
 
 # patching
