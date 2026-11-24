@@ -255,7 +255,7 @@ define('VERSION', trim(@file_get_contents(ROOT . DS . 'VERSION') ?: 'xoxo')); //
 $data['VERSION'] = VERSION;
 $data['DATA_VERSION'] = null;
 $data['PHP_VERSION'] = PHP_VERSION;
-$data['VERSION_SHORT'] = base_convert(substr(VERSION, 0, 6), 16, 10); // phpcs:ignore
+$data['VERSION_SHORT'] = substr(VERSION, 0, 10); // phpcs:ignore
 $data['VERSION_DATE'] = date('j. n. Y G:i', @filemtime(ROOT . DS . 'VERSION') ?: time()); // phpcs:ignore
 $data['VERSION_TIMESTAMP'] = @filemtime(ROOT . DS . 'VERSION') ?: time();
 $data['REVISIONS'] = (int) trim(@file_get_contents(ROOT . DS . 'REVISIONS') ?: '0');
