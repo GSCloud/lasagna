@@ -1680,16 +1680,16 @@
         },
         {
             "name": "paragonie/halite",
-            "version": "v5.1.5",
+            "version": "v5.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/paragonie/halite.git",
-                "reference": "aa28beef75a09ed8b7ca87d758ba4916753646a6"
+                "reference": "00ce1be57a7ac6ee8535b9f4672f57aa43c5691d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/paragonie/halite/zipball/aa28beef75a09ed8b7ca87d758ba4916753646a6",
-                "reference": "aa28beef75a09ed8b7ca87d758ba4916753646a6",
+                "url": "https://api.github.com/repos/paragonie/halite/zipball/00ce1be57a7ac6ee8535b9f4672f57aa43c5691d",
+                "reference": "00ce1be57a7ac6ee8535b9f4672f57aa43c5691d",
                 "shasum": ""
             },
             "require": {
@@ -1746,9 +1746,9 @@
             "support": {
                 "docs": "https://github.com/paragonie/halite/tree/master/doc",
                 "issues": "https://github.com/paragonie/halite/issues",
-                "source": "https://github.com/paragonie/halite/tree/v5.1.5"
+                "source": "https://github.com/paragonie/halite/tree/v5.2.0"
             },
-            "time": "2026-11-06T19:23:08+00:00"
+            "time": "2026-11-27T02:03:23+00:00"
         },
         {
             "name": "paragonie/hidden-string",
@@ -2594,16 +2594,16 @@
         },
         {
             "name": "symfony/lock",
-            "version": "v7.4.23",
+            "version": "v7.4.24",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/lock.git",
-                "reference": "1c89b44cf414dfb98e2f83a02b6a7487ccedeb17"
+                "reference": "74160e8ba65794fe0e894f854b0db592a36fbd7d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/lock/zipball/1c89b44cf414dfb98e2f83a02b6a7487ccedeb17",
-                "reference": "1c89b44cf414dfb98e2f83a02b6a7487ccedeb17",
+                "url": "https://api.github.com/repos/symfony/lock/zipball/74160e8ba65794fe0e894f854b0db592a36fbd7d",
+                "reference": "74160e8ba65794fe0e894f854b0db592a36fbd7d",
                 "shasum": ""
             },
             "require": {
@@ -2653,7 +2653,7 @@
                 "semaphore"
             ],
             "support": {
-                "source": "https://github.com/symfony/lock/tree/v7.4.23"
+                "source": "https://github.com/symfony/lock/tree/v7.4.24"
             },
             "funding": [
                 {
@@ -2673,7 +2673,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-01T22:26:51+00:00"
+            "time": "2026-11-23T09:58:07+00:00"
         },
         {
             "name": "symfony/polyfill-mbstring",
