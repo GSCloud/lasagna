@@ -106,6 +106,7 @@
 
       // press LOGOUT
       $('#logout').click(function () {
+        localStorage.setItem('adminpanel', true);
         bc.postMessage('logout');
       });
 

@@ -1206,7 +1206,7 @@ abstract class APresenter
     }
 
     /**
-     * Logout, clear cookies and stop
+     * Logout, clear cookies, redirect with cache buster, stop
      * 
      * @return void
      */

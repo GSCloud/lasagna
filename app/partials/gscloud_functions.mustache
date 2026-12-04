@@ -387,8 +387,15 @@ async function sha256(message) {
 
 {{^disable_oauth_icons}}
       {{#is_logged}}
-      $('#nav-mobile').append('<br><li><a rel="noindex nofollow" data-umami-event="logout" class="white-text bold right oauth" href="/logout"><i class="fa-solid fa-right-from-bracket yellow-text"></i>Logout</a></li>');
-      $('.main-header nav.navbar ul').append('<li><a rel="noindex nofollow" data-umami-event="logout" class="logout white-text bold right oauth" href="/logout"><i class="fa-solid fa-right-from-bracket yellow-text"></i></a></li>');
+      $('#nav-mobile').append('<br><li><a rel="noindex nofollow" data-umami-event="logout" class="white-text bold right oauth oauthlogout" href="/logout"><i class="fa-solid fa-right-from-bracket yellow-text"></i>Logout</a></li>');
+      $('.main-header nav.navbar ul').append('<li><a rel="noindex nofollow" data-umami-event="logout" class="logout white-text bold right oauth oauthlogout" href="/logout"><i class="fa-solid fa-right-from-bracket yellow-text"></i></a></li>');
+      $(document).on('click', '.oauthlogout', function(e) {
+        try {
+          localStorage.setItem('adminpanel', 'true');
+        } catch (err) {
+          console.error('Error writing to localStorage:', err);
+        }
+      });
       {{/is_logged}}
 
       {{^is_logged}}

@@ -1,5 +1,5 @@
 # @author Fred Brooker <git@gscloud.cz>
-# Content Security Policy
+# Content Security Policy 2026-11-28
 
 csp: [
     "Content-Security-Policy: "
@@ -37,7 +37,6 @@ csp: [
     "cdn.gscloud.cz"
     "cdnjs.cloudflare.com"
     "challenges.cloudflare.com"
-    "gspace.gscloud.cz"
     "static.cloudflareinsights.com"
     "umami.gscloud.cz"
     "'strict-dynamic'"
