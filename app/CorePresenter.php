@@ -13,9 +13,11 @@
 declare (strict_types = 1);
 namespace GSC;
 
+use GSC\StringFilters as SF;
 use chillerlan\QRCode\QRCode;
 use chillerlan\QRCode\QROptions;
-use GSC\StringFilters as SF;
+use chillerlan\QRCode\Common\EccLevel;
+use chillerlan\QRCode\Output\QRGdImagePNG;
 
 /**
  * Core Presenter class
@@ -156,6 +158,7 @@ class CorePresenter extends APresenter
         case "GetQR":
             $this->checkRateLimit();
             $x = 0;
+            $text = null;
             if (!\is_array($match)) {
                 $this->addError('GetQR: parameters mismatch');
                 $this->setLocation('/err/404');
@@ -180,7 +183,6 @@ class CorePresenter extends APresenter
                 }
                 $x++;
             }
-            $text = 'Hello World!';
             if ($match && \is_array($match) && isset($match["params"]["trailing"])) {
                 $text = \trim((string) $match["params"]["trailing"]);
                 $x++;
@@ -188,22 +190,29 @@ class CorePresenter extends APresenter
             if ($x !== 2) {
                 return $this->writeJsonData(400, $extras);
             }
+            $hash = \hash("sha256", "{$scale}:{$text}");
+            $cacheFile = CACHE . "/{$hash}.png";
+            if (\is_file($cacheFile) && \filesize($cacheFile) > 42) {
+                \header("X-cached: true");
+                \header("Content-type: image/png");
+                \readfile($cacheFile);
+                exit;
+            }
             $options = new QROptions(
                 [
-                    "eccLevel" => QRCode::ECC_L,
-                    "imageBase64" => false,
-                    "imageTransparent" => false,
-                    "outputType" => QRCode::OUTPUT_IMAGE_PNG,
-                    "scale" => $scale,
-                    "version" => 7,
+                    "eccLevel"         => EccLevel::L,
+                    "outputBase64"      => false,
+                    "outputInterface"  => QRGdImagePNG::class,
+                    "outputType"       => "png",
+                    "scale"            => $scale,
                 ]
             );
-            $hash = \hash("sha256", $text);
             $out = (new QRCode($options))->render(
                 $text,
-                CACHE . "/{$hash}.png"
+                $cacheFile
             );
             if (\is_string($out)) {
+                \header("X-cached: false");
                 \header("Content-type: image/png");
                 echo $out;
             }
