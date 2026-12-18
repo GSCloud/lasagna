@@ -186,6 +186,10 @@ class CorePresenter extends APresenter
             if ($match && \is_array($match) && isset($match["params"]["trailing"])) {
                 $text = \trim((string) $match["params"]["trailing"]);
                 $text = \rawurldecode($text);
+                $text = \trim($text);
+                if (\strlen($text) === 0) {
+                    $text = "Invalid string!";
+                }
                 $x++;
             }
             if ($x !== 2) {
