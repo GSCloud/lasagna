@@ -5,8 +5,6 @@ WWW_USER := www-data
 include .env
 # sanitize .env variables (remove quotes and comments)
 NAME := $(shell echo $(NAME))
-PORT := $(shell echo $(PORT))
-TAG := $(shell echo $(TAG))
 VERSION := $(shell ./cli.sh app 'echo explode(" ",ENGINE)[1]')
 
 # app checks
@@ -41,11 +39,8 @@ endif
 
 all: info
 info:
-	@echo "${GREEN}${B}👾 ${APP_NAME}${R}"
+	@echo "${GREEN}${B}👾 ${NAME}${R}"
 ifneq ($(origin NAME), undefined)
-ifneq ($(origin PORT), undefined)
-	@echo "${R}📦️ ${B}${YELLOW}${NAME}${R}\t$(dot) \e[0;4m${NAME}${R} \t🚀 http://localhost:${PORT}\n"
-endif
 endif
 	@echo "${L}🔧 DEVELOPMENT${R}"
 	@echo "${B}install${R}\t do core installation"
