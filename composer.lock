@@ -123,16 +123,16 @@
         },
         {
             "name": "cakephp/cache",
-            "version": "5.4.5",
+            "version": "5.4.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/cakephp/cache.git",
-                "reference": "b56da56e8d065dc35136b91c851eec9c4cd76457"
+                "reference": "e75e61ca1fa9499b1744bf530280d05bf43383b1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/cakephp/cache/zipball/b56da56e8d065dc35136b91c851eec9c4cd76457",
-                "reference": "b56da56e8d065dc35136b91c851eec9c4cd76457",
+                "url": "https://api.github.com/repos/cakephp/cache/zipball/e75e61ca1fa9499b1744bf530280d05bf43383b1",
+                "reference": "e75e61ca1fa9499b1744bf530280d05bf43383b1",
                 "shasum": ""
             },
             "require": {
@@ -181,20 +181,20 @@
                 "issues": "https://github.com/cakephp/cakephp/issues",
                 "source": "https://github.com/cakephp/cache"
             },
-            "time": "2026-11-15T19:45:04+00:00"
+            "time": "2026-12-19T02:13:56+00:00"
         },
         {
             "name": "cakephp/core",
-            "version": "5.4.5",
+            "version": "5.4.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/cakephp/core.git",
-                "reference": "55c9f6ec8a11f6c946cad5bc6e8da18d6d98ae06"
+                "reference": "869c607a6c97b2808583aa8543a01f602593c465"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/cakephp/core/zipball/55c9f6ec8a11f6c946cad5bc6e8da18d6d98ae06",
-                "reference": "55c9f6ec8a11f6c946cad5bc6e8da18d6d98ae06",
+                "url": "https://api.github.com/repos/cakephp/core/zipball/869c607a6c97b2808583aa8543a01f602593c465",
+                "reference": "869c607a6c97b2808583aa8543a01f602593c465",
                 "shasum": ""
             },
             "require": {
@@ -208,8 +208,10 @@
             },
             "suggest": {
                 "cakephp/cache": "To use Configure::store() and restore().",
+                "cakephp/console": "To use ConsoleApplicationInterface or console plugin interfaces.",
+                "cakephp/container": "To use the `cake` value of `App.container`.",
                 "cakephp/event": "To use PluginApplicationInterface or plugin applications.",
-                "league/container": "To use Container and ServiceProvider classes"
+                "cakephp/http": "To use HttpApplicationInterface or HTTP plugin interfaces."
             },
             "type": "library",
             "extra": {
@@ -248,20 +250,20 @@
                 "issues": "https://github.com/cakephp/cakephp/issues",
                 "source": "https://github.com/cakephp/core"
             },
-            "time": "2026-08-24T11:32:41+00:00"
+            "time": "2026-12-17T15:36:32+00:00"
         },
         {
             "name": "cakephp/event",
-            "version": "5.4.5",
+            "version": "5.4.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/cakephp/event.git",
-                "reference": "6dc5fa98e26408cce41ccd7cc19c753754cc11af"
+                "reference": "0747e1e05da70a77b1459da4feb12a0122a8c874"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/cakephp/event/zipball/6dc5fa98e26408cce41ccd7cc19c753754cc11af",
-                "reference": "6dc5fa98e26408cce41ccd7cc19c753754cc11af",
+                "url": "https://api.github.com/repos/cakephp/event/zipball/0747e1e05da70a77b1459da4feb12a0122a8c874",
+                "reference": "0747e1e05da70a77b1459da4feb12a0122a8c874",
                 "shasum": ""
             },
             "require": {
@@ -303,20 +305,20 @@
                 "issues": "https://github.com/cakephp/cakephp/issues",
                 "source": "https://github.com/cakephp/event"
             },
-            "time": "2026-10-09T16:48:13+00:00"
+            "time": "2026-12-18T18:27:49+00:00"
         },
         {
             "name": "cakephp/utility",
-            "version": "5.4.5",
+            "version": "5.4.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/cakephp/utility.git",
-                "reference": "bc60a49daac4fdf05bcd3203873055b4669ac364"
+                "reference": "78d67049760695ce021120178a8da057b4f5749c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/cakephp/utility/zipball/bc60a49daac4fdf05bcd3203873055b4669ac364",
-                "reference": "bc60a49daac4fdf05bcd3203873055b4669ac364",
+                "url": "https://api.github.com/repos/cakephp/utility/zipball/78d67049760695ce021120178a8da057b4f5749c",
+                "reference": "78d67049760695ce021120178a8da057b4f5749c",
                 "shasum": ""
             },
             "require": {
@@ -368,7 +370,7 @@
                 "issues": "https://github.com/cakephp/cakephp/issues",
                 "source": "https://github.com/cakephp/utility"
             },
-            "time": "2026-11-13T15:48:05+00:00"
+            "time": "2026-12-18T18:27:49+00:00"
         },
         {
             "name": "cheprasov/php-redis-client",
@@ -1969,16 +1971,16 @@
         },
         {
             "name": "phpseclib/phpseclib",
-            "version": "4.0.4",
+            "version": "4.0.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpseclib/phpseclib.git",
-                "reference": "44303c95a83b6071229cdea56cdcd52712730476"
+                "reference": "1b897b63639864ddc5506a806cb81162b16f7bef"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpseclib/phpseclib/zipball/44303c95a83b6071229cdea56cdcd52712730476",
-                "reference": "44303c95a83b6071229cdea56cdcd52712730476",
+                "url": "https://api.github.com/repos/phpseclib/phpseclib/zipball/1b897b63639864ddc5506a806cb81162b16f7bef",
+                "reference": "1b897b63639864ddc5506a806cb81162b16f7bef",
                 "shasum": ""
             },
             "require": {
@@ -1987,18 +1989,19 @@
                 "symfony/polyfill-php82": "^1.26"
             },
             "require-dev": {
-                "brianium/paratest": "7.27.5",
+                "brianium/paratest": "7.31.0",
                 "ext-xml": "*",
                 "php-parallel-lint/php-parallel-lint": "1.4.0",
-                "phpunit/phpunit": "13.4.6",
-                "squizlabs/php_codesniffer": "4.0.4",
-                "vimeo/psalm": "7.6.0"
+                "phpstan/phpstan": "2.4.0",
+                "phpstan/phpstan-phpunit": "2.1.11",
+                "phpunit/phpunit": "13.5.2",
+                "squizlabs/php_codesniffer": "4.0.4"
             },
             "suggest": {
                 "ext-dom": "Install the DOM extension to load XML formatted public keys.",
                 "ext-gmp": "Install the GMP (GNU Multiple Precision) extension in order to speed up arbitrary precision integer arithmetic operations.",
-                "ext-libsodium": "SSH2/SFTP can make use of some algorithms provided by the libsodium-php extension.",
-                "ext-openssl": "Install the OpenSSL extension in order to speed up a wide variety of cryptographic operations."
+                "ext-openssl": "Install the OpenSSL extension in order to speed up a wide variety of cryptographic operations.",
+                "ext-sodium": "SSH2/SFTP can make use of some algorithms provided by the libsodium-php extension."
             },
             "type": "library",
             "autoload": {
@@ -2065,7 +2068,7 @@
             ],
             "support": {
                 "issues": "https://github.com/phpseclib/phpseclib/issues",
-                "source": "https://github.com/phpseclib/phpseclib/tree/4.0.4"
+                "source": "https://github.com/phpseclib/phpseclib/tree/4.0.5"
             },
             "funding": [
                 {
@@ -2081,7 +2084,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-20T07:41:04+00:00"
+            "time": "2026-12-21T05:14:19+00:00"
         },
         {
             "name": "psr/container",
