@@ -251,7 +251,7 @@ $data['SERVER_NAME'] = $server_name;
 $data['IP'] = $_SERVER['HTTP_CF_CONNECTING_IP'] ?? $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1'; // phpcs:ignore
 
 // + MODEL
-define('VERSION', trim(@file_get_contents(ROOT . DS . 'VERSION') ?: 'xoxo')); // phpcs:ignore
+define('VERSION', substr(trim(@file_get_contents(ROOT . DS . 'VERSION') ?: sha1('xoxo')), 0, 40)); // phpcs:ignore
 $data['VERSION'] = VERSION;
 $data['DATA_VERSION'] = null;
 $data['PHP_VERSION'] = PHP_VERSION;

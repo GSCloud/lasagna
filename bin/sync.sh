@@ -50,7 +50,7 @@ info "HOST: $HOST USER: $USER DEST: $DEST"
 mkdir -p app ci data temp www/download www/upload
 chmod 0777 www/download www/upload >/dev/null 2>&1
 find www/ -type f -exec chmod 0644 {} \; >/dev/null 2>&1
-find . -type f -iname "*.sh" -exec chmod +x {} \;
+find . -type f -iname "*.sh" -exec chmod +x {} \; >/dev/null 2>&1
 find temp/ -mindepth 1 -delete
 rm -rf www/cdn-assets
 
